@@ -1,4 +1,4 @@
-Analyse du dossier claude_project2
+### Analyse du dossier claude_project2
 
   Voici une analyse complète du projet :
 
@@ -8,8 +8,8 @@ Analyse du dossier claude_project2
   écosystème plus large avec plusieurs itérations (actu1-18) dans le répertoire parent.
 
   ---
-  Structure du projet
-
+ # Structure du projet
+```bash
   claude_project2/
   ├── app.js                 # Configuration principale Express + routes
   ├── server.js              # Point d'entrée du serveur (port 3000)
@@ -53,9 +53,9 @@ Analyse du dossier claude_project2
   | cors         | 2.8.5         | Gestion CORS              |
   | dotenv       | 17.2.3        | Variables d'environnement |
   | nodemon      | 3.1.10        | Dev hot-reload            |
-
+```
   ---
-  Configuration de la base de données
+ # Configuration de la base de données
 
   Base de données : ecommerce3_db sur PostgreSQLConnexion : localhost:5432Options Sequelize :
   - timestamps: true - CreatedAt/UpdatedAt automatiques
@@ -63,7 +63,7 @@ Analyse du dossier claude_project2
   - paranoid: true - Soft deletes (deleted_at)
 
   ---
-  Architecture des modèles
+  # Architecture des modèles
 
   Relations entre modèles
 
@@ -79,7 +79,7 @@ Analyse du dossier claude_project2
 
   Order (1) ── (N) OrderItem
 
-  Modèles principaux
+  # Modèles principaux
 
   1. User (models/User.js)
     - Champs : name, email, password (bcrypt), role (user/manager/admin), isActive
@@ -92,7 +92,7 @@ Analyse du dossier claude_project2
   5. Order/OrderItem - Gestion des commandes
 
   ---
-  API Routes
+  ### API Routes
 
   Authentification (/api/auth)
 
@@ -111,7 +111,7 @@ Analyse du dossier claude_project2
 
   - Ajout/modification/suppression d'articles
 
-  Routes protégées (requièrent JWT)
+  ### Routes protégées (requièrent JWT)
 
   - /api/users - Liste des utilisateurs (authentifié)
   - /api/profile - Profil utilisateur
@@ -120,7 +120,7 @@ Analyse du dossier claude_project2
   - /api/reports/* - Rapports (admin/manager)
 
   ---
-  Système d'authentification
+  # Système d'authentification
 
   1. Inscription/Connexion → Génération JWT (expire en 3 jours)
   2. Token stocké côté client (localStorage frontend)
@@ -131,16 +131,16 @@ Analyse du dossier claude_project2
     - requireRole('role') - Rôle spécifique
 
   ---
-  Scripts disponibles
-
+  # Scripts disponibles
+```bash
   npm start          # Démarrage production (port 3000)
   npm run dev        # Mode développement avec nodemon
   npm run sync       # ⚠ DESTRUCTIF: Recrée toutes les tables
-
+```
   ---
   Points importants
 
-  ✅ Points forts
+  # ✅ Points forts
 
   - Architecture modulaire et bien structurée
   - Utilisation d'ES modules (type: "module")
@@ -149,7 +149,7 @@ Analyse du dossier claude_project2
   - Middleware d'authentification JWT
   - CORS configuré pour toutes origines
 
-  ⚠ Points d'attention
+  # ⚠ Points d'attention
 
   1. Sécurité .env : Contient des credentials en clair (à exclure de Git)
   2. CORS ouvert : origin: '*' accepte toutes les origines (à restreindre en prod)
@@ -159,7 +159,7 @@ Analyse du dossier claude_project2
   6. Pas de seed : Pas de script de seeding pour données de test
 
   ---
-  Relation avec le projet global
+  # Relation avec le projet global
 
   Ce projet semble être une version expérimentale/test parallèle aux autres itérations (sequelize_esm, frontend_sequelize_actu8_esm_reload) mentionnées
   dans le fichier CLAUDE.md du répertoire parent. Les principales différences :
