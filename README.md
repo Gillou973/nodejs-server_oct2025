@@ -64,7 +64,7 @@
 
   ---
   # Architecture des modèles
-
+```bash
   Relations entre modèles
 
   User (1) ──┬── (N) Order
@@ -78,7 +78,7 @@
   Cart (1) ── (N) CartItem
 
   Order (1) ── (N) OrderItem
-
+```
   # Modèles principaux
 
   1. User (models/User.js)
